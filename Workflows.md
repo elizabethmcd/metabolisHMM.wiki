@@ -3,7 +3,7 @@ There are four main workflows within metabolisHMM:
 1. [single-marker-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#single-marker-phylogeny)
 2. [create-genome-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#create-genome-phylogeny)
 3. [summarize-metabolism](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#summarize-metabolism)
-4. search-custom-markers
+4. [search-custom-markers](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#search-custom-markers)
 
 Each workflow is written as an independent python script, and the two visualization workflows (summarize-metabolism and search-custom-markers) also run the `make-heatmap.R` script to produce heatmap visualizations of marker presence/absence. For each workflow, you can see the usage and optional arguments with for example `python single-marker-phylogeny.py` or `python single-marker-phylogeny -h`. Although all the workflows together provide a toolkit for summarizing and visualizing metabolic marker phylogenies and presence/absence heatmaps, they are treated as separate workflows. Therefore, when running a different workflow, you should make a different output directory corresponding to that workflow's specific results. If an output directory already exists, say from a previous workflow run, you will get an error that the directory already exists. 
 
@@ -134,3 +134,44 @@ By default the workflow will automatically name the resulting summary CSV file a
 The `--aggregate` option is used if you want to summarize groups of genomes by a given common identifier. Say you have lots of genomes all belonging to different phyla as in the example above. If you want to visualize a large heatmap of approximately 100 genomes in different phyla, but want to make cross-phyla comparsions while keeping within phyla calculations, turn `--aggregate ON` to group by a specific identifier. See the Examples part of the Wiki to see how aggregating will change the heatmap. 
 
 ## Search custom markers
+
+The `search-custom-markers` workflow will take any set of HMM profiles (with threshold cutoff scores provided either within the HMM file itself or an external file such as the KofamKOALA exec file) in the order you provide in a text file, search for those markers, and output the summary and heatmap visualization of the presence/absence of all markers across all genomes. 
+
+The usage for `search-custom-markers.py` is:
+
+```
+usage: search-custom-markers.py [-h] [--input GENOMEDIR] [--output OUTPUT]
+                                [--markers_dir MARKERDIR]
+                                [--markers_list MARKERLIST]
+                                [--summary OUTFILE] [--heatmap HEATOUT]
+                                [--metadata METADATA] [--aggregate AGG]
+                                [--kofam KOFAM]
+
+Search custom directory of HMMs
+
+required arguments:
+  --input GENOMEDIR     Directory where genomes to be screened are held
+  --output OUTPUT       Directory to store results and intermediate files
+  --markers_dir MARKERDIR
+                        Directory where custom markers are held
+  --markers_list MARKERLIST
+                        Ordered list of markers to run custom search on
+  --metadata METADATA   Metadata file with taxonomical classifications or
+                        groups associated with genome file names
+
+optional arguments:
+  --summary OUTFILE     Output statistics of custom marker searches in .csv
+                        format
+  --heatmap HEATOUT     Summary heatmap of metabolic markers in PDF format. If
+                        you provide a custom name, it must end in .pdf
+  --aggregate AGG       Aggregate metadata names by group = ON, visualize each
+                        genome individually = OFF
+  --kofam KOFAM         Path to KofamKOALA description list with threshold
+                        cutoff scores to use with HMM profiles
+```
+
+Again, you are required to provide the input and desired output directories. Additionally for this workflow, you will need to provide the directory that these custom or external markers are. DO NOT put them in the `metabolic-markers` folder, unless you are not planning on running the `summarize-metabolism` workflow, as their presence will mess things up with the other workflow. Instead, put them in a different directory, and point to that directory with the `--markers_dir` argument. Additionally, you will need to provide a list of the markers in that directory, in the order that you want them to appear in the heatmap in a .txt file with the `--markers_list` argument. 
+
+As with the `summarize-metabolism` workflow, the workflow will by default write out the summary table and heatmap to the `results/` folder. If you want to change the names or locations of these output files, provide them to the `--summary` and `--heatmap` arguments, respectively, and they need to end in .csv or .pdf, respectively. 
+
+metabolisHMM can also run, parse, and visualize sets of HMMs provided through KofamKOALA if you have the database and corresponding auxiliary files downloaded. With the `--kofam` argument, you will need to provide the path to the `exec` file, which has the threshold cutoffs for each curated HMM. 
