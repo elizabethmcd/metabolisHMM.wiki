@@ -2,7 +2,7 @@ There are four main workflows within metabolisHMM:
 
 1. [single-marker-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#single-marker-phylogeny)
 2. [create-genome-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#create-genome-phylogeny)
-3. summarize-metabolism
+3. [summarize-metabolism](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#summarize-metabolism)
 4. search-custom-markers
 
 Each workflow is written as an independent python script, and the two visualization workflows (summarize-metabolism and search-custom-markers) also run the `make-heatmap.R` script to produce heatmap visualizations of marker presence/absence. For each workflow, you can see the usage and optional arguments with for example `python single-marker-phylogeny.py` or `python single-marker-phylogeny -h`. Although all the workflows together provide a toolkit for summarizing and visualizing metabolic marker phylogenies and presence/absence heatmaps, they are treated as separate workflows. Therefore, when running a different workflow, you should make a different output directory corresponding to that workflow's specific results. If an output directory already exists, say from a previous workflow run, you will get an error that the directory already exists. 
@@ -73,4 +73,64 @@ Both phylogeny workflows will provide the HMM outputs, FASTA files of hits for e
 
 ## Summarize metabolism
 
-The `summarize-metabolism` workflow summarizes the metabolic capabilities of a given set of genomes covering the carbon, nitrogen, sulfur, hydrogen, and oxygen cycles. These are the markers provided in the `metabolic-markers` directory that were mostly curated by [Anantharaman et al. 2016](https://www.nature.com/articles/ncomms13219#ref20). 
+The `summarize-metabolism` workflow summarizes the metabolic capabilities of a given set of genomes covering the carbon, nitrogen, sulfur, hydrogen, and oxygen cycles. These are the markers provided in the `metabolic-markers` directory that were mostly curated by [Anantharaman et al. 2016](https://www.nature.com/articles/ncomms13219#ref20). The usage is: 
+
+```
+usage: summarize-metabolism.py [-h] [--input GENOMEDIR] [--output OUTPUT]
+                               [--summary OUTFILE] [--heatmap HEATOUT]
+                               [--metadata METADATA] [--aggregate AGG]
+
+Create a summary of metabolic markers spanning biogeochemical cycles
+
+required arguments:
+  --input GENOMEDIR    Directory where genomes to be screened are held
+  --output OUTPUT      Directory to store results and intermediate files
+  --metadata METADATA  Metadata file with taxonomical classifications or
+                       groups associated with genome file names. Needs to be a
+                       .csv file with the genome/filename (everything before
+                       .fna) and the group name.
+
+optional arguments:
+  --summary OUTFILE    Summary file of metabolic marker statistics in CSV
+                       format
+  --heatmap HEATOUT    Summary heatmap of metabolic markers in PDF format. If
+                       you provide a custom name, it must end in .pdf
+  --aggregate AGG      Aggregate metadata names by group = ON, visualize each
+                       genome individually = OFF
+```
+
+The required inputs are your genome directory, your desired output directory, and a set of metadata for your genomes. Your metadata file should be a CSV formatted file, with the first column the names of your genome excluding the extension of the filename (no .fna or .faa) and the second column the taxonomical name or group that you have identified your genome/MAG belonging to, or any other special identifier. For example, I have a list of genomes with the following names, and have listed their corresponding phyla: 
+
+```
+bacteria00190,Actinobacteria
+bacteria00193,Deltaproteobacteria
+bacteria00203,Bacteroidetes
+bacteria00229,Deltaproteobacteria
+bacteria01060v2,Deltaproteobacteria
+bacteria23257,Deltaproteobacteria
+bacteria23258,Bacteroidetes
+bacteria23259,Chloroflexi
+bacteria23260,Deltaproteobacteria
+bacteria23263,Deltaproteobacteria
+```
+
+Do not give the CSV file a header or specified column names, that is taken care of in downstream steps. If you do not have taxonomical names or particular names for each of your genomes, just provide the name of each file twice, such as:
+
+```
+bacteria00190,bacteria00190
+bacteria00193,bacteria00193
+bacteria00203,bacteria00203
+bacteria00229,bacteria00229
+bacteria01060v2,bacteria01060v2
+bacteria23257,bacteria23257
+bacteria23258,bacteria23258
+bacteria23259,bacteria23259
+bacteria23260,bacteria23260
+bacteria23263,bacteria23263
+```
+
+By default the workflow will automatically name the resulting summary CSV file and heatmap in PDF format. If you want to change the name or location of these files, provide that in the `--summary` and `--heatmap` arguments, respectively, keeping in mind that each, respectively, needs to end in .csv and .pdf. 
+
+The `--aggregate` option is used if you want to summarize groups of genomes by a given common identifier. Say you have lots of genomes all belonging to different phyla as in the example above. If you want to visualize a large heatmap of approximately 100 genomes in different phyla, but want to make cross-phyla comparsions while keeping within phyla calculations, turn `--aggregate ON` to group by a specific identifier. See the Examples part of the Wiki to see how aggregating will change the heatmap. 
+
+## Search custom markers
