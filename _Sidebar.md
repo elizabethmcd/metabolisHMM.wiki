@@ -2,3 +2,7 @@
 - **[What is metabolisHMM?](https://github.com/elizabethmcd/metabolisHMM/wiki/What-is-metabolisHMM%3F)**
 - **[Installation](https://github.com/elizabethmcd/metabolisHMM/wiki/Installation)**
 - **[Workflows](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows)**
+    - [single-marker-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#single-marker-phylogeny)
+    - [create-genome-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#create-genome-phylogeny)
+    - summarize-metabolism
+    - search-custom-markers
