@@ -1,7 +1,7 @@
 There are four main workflows within metabolisHMM: 
 
-1. single-marker-phylogeny
-2. create-genome-phylogeny
+1. [single-marker-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#single-marker-phylogeny)
+2. [create-genome-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#create-genome-phylogeny)
 3. summarize-metabolism
 4. search-custom-markers
 
@@ -70,3 +70,7 @@ As with the `single-marker-phylogeny` workflow, you must provide the input and o
 The number of threads is optional, and will only be used if you choose to run the tree with RAxML. Note that the ribosomal tree will take much longer to construct than those for single markers, and running RAxML may not be feasible on a local desktop, or even a remote server with usually a max of 16 CPUs depending on how many genomes you have. A good alternative is the [CIPRES](https://www.phylo.org/) server that you can manually run RAxML on a given alignment. All intermediate files such as the concatenated alignment are provided in the `out/` directory within the output directory that you specified. 
 
 Both phylogeny workflows will provide the HMM outputs, FASTA files of hits for each marker, single alignments for each marker, the concatenated alignment, and the tree file in the `out/` and `results/` folders of your output directory. 
+
+## Summarize metabolism
+
+The `summarize-metabolism` workflow summarizes the metabolic capabilities of a given set of genomes covering the carbon, nitrogen, sulfur, hydrogen, and oxygen cycles. These are the markers provided in the `metabolic-markers` directory that were mostly curated by [Anantharaman et al. 2016](https://www.nature.com/articles/ncomms13219#ref20). 
