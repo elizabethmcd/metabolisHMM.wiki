@@ -5,4 +5,4 @@
     - [single-marker-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#single-marker-phylogeny)
     - [create-genome-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#create-genome-phylogeny)
     - [summarize-metabolism](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#summarize-metabolism)
-    - search-custom-markers
+    - [search-custom-markers](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#search-custom-markers)
