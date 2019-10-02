@@ -6,4 +6,4 @@
     - [create-genome-phylogeny](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#create-genome-phylogeny)
     - [summarize-metabolism](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#summarize-metabolism)
     - [search-custom-markers](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#search-custom-markers)
-- **[Subsurface Aquifer Tutorial](https://github.com/elizabethmcd/metabolisHMM/wiki/Subsurface-Aquifer-Example)
+- **[Subsurface Aquifer Tutorial](https://github.com/elizabethmcd/metabolisHMM/wiki/Subsurface-Aquifer-Example)**
