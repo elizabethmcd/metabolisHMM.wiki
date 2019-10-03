@@ -1,4 +1,16 @@
-[metabolisHMM](https://github.com/elizabethmcd/metabolisHMM) was built to run on Unix machines (Ubuntu Linux or Mac OS) and runs as a command line program. This tool has several dependencies and packages that must be installed before using the various workflows. 
+[metabolisHMM](https://github.com/elizabethmcd/metabolisHMM) was built to run on Unix machines (Ubuntu Linux or Mac OS) and runs as a series of command line programs. This tool has several dependencies and packages that must be installed before using the various workflows. 
+
+metabolisHMM can be installed using pip:
+```
+pip install metabolishmm
+```
+
+You will also need to download the curated sets of metabolic and ribosomal markers:
+```
+wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v2.0/metabolisHMM_v2.0_markers.tgz
+```
+
+The following dependencies will also need to be downloaded and either placed in a single environment or added to your path using conda, or manually installed and adding to your path.
 
 ## Dependencies
 
@@ -16,12 +28,6 @@ Depending on your experience, you may really love or really hate the Anaconda py
 
 ```
 conda create -n metabolishmm -c conda-forge -c bioconda -c defaults biopython hmmer=3.2.1 mafft=7.222 fasttree=2.1.10 prodigal=2.6.3 raxml r r-essentials
-```
-
-After the conda environment has been created and each package has been installed, clone the metabolisHMM repository: 
-
-```
-git clone https://github.com/elizabethmcd/metabolisHMM
 ```
 
 You should then be able to use the `metabolishmm` environment (created with no caps for ease of typing, but admittedly looks funny) with `conda activate metabolishmm` and run the workflows within the metabolisHMM repository. The great thing about installing packages using conda and putting them into an environment is that they will be independent of any other programs or versions on your machine, and are therefore contained to exactly what metabolisHMM needs to run. These conda installation steps should work on a Mac or Ubuntu Unix-based machine.
