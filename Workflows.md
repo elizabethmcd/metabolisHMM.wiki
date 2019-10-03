@@ -15,10 +15,10 @@ If you have a lot of genomes or markers to run through, or choose the option to 
 
 Say you have a marker of interest, such as one of the steps in the nitrogen fixation pathway, and you want to understand the distribution and phylogeny of that marker in your set of genomes. To get a list of your genomes that have the specific marker and a resulting phylogeny of that marker for your genomes, run `python single-marker-phylogeny.py`. 
 
-The usage for `single-marker-phylogeny.py` looks as such:
+The usage for `single-marker-phylogeny` looks as such:
 
 ```
-usage: single-marker-phylogeny.py [-h] [--input INPUT] [--output OUTPUT]
+usage: single-marker-phylogeny [-h] [--input INPUT] [--output OUTPUT]
                                   [--marker MARKER] [--list LIST]
                                   [--phylogeny PHY] [--threads THREADS]
 
@@ -41,10 +41,10 @@ You are required to provide the input and name of your desired output directory,
 
 The `create-genome-phylogeny` workflow uses a set of ribosomal protein HMM markers to make a ribosomal tree of a given set of genomes. This is useful if you want to compare the phylogeny of the output for a single marker in the above workflow with the true ribosomal phylogeny of the set of genomes to make evolutionary comparisons based on tree topology. 
 
-The usage for `create-genome-phylogeny.py` is: 
+The usage for `create-genome-phylogeny` is: 
 
 ```
-usage: create-genome-phylogeny.py [-h] [--input INPUT] [--output OUTPUT]
+usage: create-genome-phylogeny [-h] [--input INPUT] [--output OUTPUT]
                                   [--domain DOMAIN] [--phylogeny PHY]
                                   [--threads THREADS] [--loci LOCI]
 
@@ -76,7 +76,7 @@ Both phylogeny workflows will provide the HMM outputs, FASTA files of hits for e
 The `summarize-metabolism` workflow summarizes the metabolic capabilities of a given set of genomes covering the carbon, nitrogen, sulfur, hydrogen, and oxygen cycles. These are the markers provided in the `metabolic-markers` directory that were mostly curated by [Anantharaman et al. 2016](https://www.nature.com/articles/ncomms13219#ref20). The usage is: 
 
 ```
-usage: summarize-metabolism.py [-h] [--input GENOMEDIR] [--output OUTPUT]
+usage: summarize-metabolism [-h] [--input GENOMEDIR] [--output OUTPUT]
                                [--summary OUTFILE] [--heatmap HEATOUT]
                                [--metadata METADATA] [--aggregate AGG]
 
@@ -137,10 +137,10 @@ The `--aggregate` option is used if you want to summarize groups of genomes by a
 
 The `search-custom-markers` workflow will take any set of HMM profiles (with threshold cutoff scores provided either within the HMM file itself or an external file such as the KofamKOALA exec file) in the order you provide in a text file, search for those markers, and output the summary and heatmap visualization of the presence/absence of all markers across all genomes. 
 
-The usage for `search-custom-markers.py` is:
+The usage for `search-custom-markers` is:
 
 ```
-usage: search-custom-markers.py [-h] [--input GENOMEDIR] [--output OUTPUT]
+usage: search-custom-markers [-h] [--input GENOMEDIR] [--output OUTPUT]
                                 [--markers_dir MARKERDIR]
                                 [--markers_list MARKERLIST]
                                 [--summary OUTFILE] [--heatmap HEATOUT]
