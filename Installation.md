@@ -1,13 +1,24 @@
 [metabolisHMM](https://github.com/elizabethmcd/metabolisHMM) was built to run on Unix machines (Ubuntu Linux or Mac OS) and runs as a series of command line programs. This tool has several dependencies and packages that must be installed before using the various workflows. 
 
-metabolisHMM can be installed using pip:
+You can install metabolisHMM using `pip`. Note that the correct way to install pip packages is to preprend with `python3 -m` or using `pip3`, since this package was written in Python 3. 
+
 ```
-pip install metabolishmm
+python3 -m pip install metabolisHMM
 ```
 
-You will also need to download the curated sets of metabolic and ribosomal markers:
+If you do not have the correct version of pip3 or don't like installing packages with pip, you can also clone the repository locally, and run the workflows from within the directory, or manually run the `setup.py` script to add the workflows to your path:
+
 ```
-wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v2.0/metabolisHMM_v2.0_markers.tgz
+git clone https://github.com/elizabethmcd/metabolisHMM
+cd metabolisHMM
+python3 setup.py install # automatically adds python workflows to your python path
+```
+
+If you use the workflows by just cloning the directory and not adding them to your path as a package, you will need to prepend either `python` or `./` to the beginning of the workflow. Additionally, to make the heatmap figures, you will need to download and have in hand the `make-heatmap.R` script. You can either get that by cloning the directory, or it is also included in the `metabolisHMM_v4.0_exec/` auxiliary files of curated markers. 
+
+To download the curated markers and auxiliary script, download this tarball: 
+```
+wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v2.0/metabolisHMM_v4.0_ext.tgz
 ```
 
 The following dependencies will also need to be downloaded and either placed in a single environment or added to your path using conda, or manually installed and adding to your path.
@@ -82,7 +93,7 @@ If you do not have R/RStudio installed, you will need to install base R and the 
 sudo apt-get install build-essential libcurl4-gnutls-dev libxml2-dev libssl-dev
 # within R
 R
-install.packages(c('tidyverse','reshape2'))
+install.packages(c('tidyverse','reshape2', 'gridExtra'))
 q()
 ```
 
