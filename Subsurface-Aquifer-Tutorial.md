@@ -54,6 +54,36 @@ You are now ready to run the metabolisHMM workflows on your genomes. Move either
 
 ## Single Marker Phylogeny 
 
+We want to explore the distribution and phylogeny of the folD marker, which catalyzes the oxidation of 5,10-methylenetetrahydrofolate to 5,10-methenyltetrahydrofolate as part of the methyl branch of the Wood-Ljungdahl pathway. I have provided a custom HMM profile for the folD marker from the KofamKOALA distribution of HMMs. To create a single marker phylogeny of the folD protein, we would run: 
+
+```
+single-marker-phylogeny --input prots/ --output folD --marker WLJ/folD.hmm --phylogeny fastree
+```
+
+This will create a directory called `folD`, and contains all reformatted and intermediate files, and the results for a list of genomes that contain a hit for the folD marker, fasta sequences for the proteins of those hits, alignment file, and tree file constructed with FastTree. If you decide to use RaxML for building phylogenies, you can also add an optional argument for adding more threads. 
+
+If you want to compare the phylogeny of folD of these genomes to their corresponding ribosomal phylogeny, you can make a corresponding ribosomal phylogeny by turning the `--ribo_tree` argument ON, and providing what domain your genomes are from, such as bacteria, archaea, or all, as the specific markers differ between bacteria and archaea. This takes advantage of the `create-genome-phylogeny` workflow to only give you a tree of the folD hits. You can also output necessary metadata files configured for exploring your trees in iTOL. An example of this command is: 
+
+```
+single-marker-phylogeny --input prots/ --output folD_and_ribo --marker WLJ/folD.hmm --phylogeny fastree --ribo_tree ON --domain all --metadata ON --names aquifer-group-names.csv
+```
+
+Where the metadata file is formatted as follows:
+```
+GCA_001940655.1,Asgard
+GCA_001786585.1,DPANN
+GCA_001784635.1,DPANN
+GCA_001787285.1,DPANN
+GCA_001786395.1,DPANN
+GCA_001786425.1,DPANN
+GCA_001786415.1,DPANN
+GCA_001791825.1,DPANN
+GCA_001800665.1,Euryarchaeota
+GCA_001800675.1,Euryarchaeota
+```
+
+The metadat file is a CSV formatted file where the first column are the filenames of your genomes without the .fna or .faa extension, and the second column is the group name you want to appear in your tree. This will create an iTOL configured file for all of your genomes in your set, not just the ones with the single-marker hits, but iTOL will only create the figure for the names of genomes that are included in the tree. 
+
 ## Ribosomal Phylogeny 
 
 ## Broad Metabolic Summaries 
