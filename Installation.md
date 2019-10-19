@@ -16,9 +16,10 @@ python3 setup.py install # automatically adds python workflows to your python pa
 
 If you use the workflows by just cloning the directory and not adding them to your path as a package, you will need to prepend either `python` or `./` to the beginning of the workflow. Additionally, to make the heatmap figures, you will need to download and have in hand the `make-heatmap.R` script. You can either get that by cloning the directory, or it is also included in the `metabolisHMM_v4.0_exec/` auxiliary files of curated markers. 
 
-To download the curated markers and auxiliary script, download this tarball: 
+To download the curated markers and auxiliary plotting script, download the follwing: 
 ```
-wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v2.0/metabolisHMM_v4.0_ext.tgz
+wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v.1.4/metabolisHMM_v1.4.0_ext.tgz
+wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v.1.4/make-heatmap.R
 ```
 
 The following dependencies will also need to be downloaded and either placed in a single environment or added to your path using conda, or manually installed and adding to your path.
