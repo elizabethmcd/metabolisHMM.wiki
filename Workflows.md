@@ -121,9 +121,10 @@ The `summarize-metabolism` workflow summarizes the metabolic capabilities of a g
 
 ```
 usage: summarize-metabolism [-h] [--input GENOMEDIR] [--output OUTPUT]
-                            [--summary OUTFILE] [--heatmap HEATOUT]
-                            [--metadata METADATA] [--aggregate AGG]
-                            [--plotting PLOTTING]
+                            [--metadata METADATA] [--summary OUTFILE]
+                            [--heatmap HEATOUT] [--aggregate AGG]
+                            [--plotting PLOTTING] [--ordering ORDER]
+                            [--group_list GROUPS]
 
 Create a summary of metabolic markers spanning biogeochemical cycles
 
@@ -147,6 +148,14 @@ optional arguments:
                        plotting, or keep the default plotting settings. You
                        must have the Rscript make-heatmap.R in your path or in
                        the current working directory. Options= ON,OFF.
+
+plotting arguments:
+  --ordering ORDER     Turn ON or OFF to control custom ordering of rows in
+                       heatmap. By default is OFF to list in alphabetical
+                       ordering.
+  --group_list GROUPS  Provide .txt file of ordering of groups if turn the
+                       aggregating option on to list the rows in custom order
+                       instead of the default alphabetical ordering.
 ```
 
 The required inputs are your genome directory, your desired output directory, and a set of metadata for your genomes. Your metadata file should be a CSV formatted file, with the first column the names of your genome excluding the extension of the filename (no .fna or .faa) and the second column the taxonomical name or group that you have identified your genome/MAG belonging to, or any other special identifier. For example, I have a list of genomes with the following names, and have listed their corresponding phyla: 
