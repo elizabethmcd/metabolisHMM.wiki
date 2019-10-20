@@ -86,6 +86,113 @@ The metadat file is a CSV formatted file where the first column are the filename
 
 ## Ribosomal Phylogeny 
 
+If you wish to create a ribosomal tree of all your input genomes, and not just certain ones with a particular marker like above, you can use the `create-genome-phylogeny` workflow, such as: 
+
+```
+create-genome-phylogeny --input prots/ --output ribo --domain all --phylogeny fastree
+```
+
+Where you need to specify the domain for which your genomes belong to, as this will change which markers are used for creating the alignment. The options are bacteria, archaea, or all if you want to create a tree with both bacterial and archaeal members. To output associated metadata for use with iTOL: 
+
+```
+create-genome-phylogeny --input prots/ --output ribo --domain all --phylogeny fastree --metadata aquifer-groups.csv --itol_files ON
+```
+
 ## Broad Metabolic Summaries 
 
+For a set of newly assembled genomes, most of the time you want the breakdown of major biogeochemical cycles or metabolic guilds your genomes fall into. The curate metabolic summaries workflow screens all genomes for markers spanning the carbon, nitrogen, sulfur, oxygen, and hydrogen cycles so you can understand the main functions present in your genomes. In order to use these visualization workflows, you will need to have the `make-heatmap.R` script in the current working directory that you are running the workflow from. The basic command for running the summarize-metabolism workflow is: 
+
+```
+summarize-metabolism --input prots/ --output summaries --metadata groups.csv
+``` 
+
+Where you have a CSV formatted metadata file that either names the genomes as the names of the filenames, or specific names you have for your genome groups such as:
+
+```
+bacteria00190,bacteria00190
+bacteria00193,bacteria00193
+bacteria00203,bacteria00203
+bacteria00229,bacteria00229
+bacteria01060v2,bacteria01060v2
+bacteria23257,bacteria23257
+bacteria23258,bacteria23258
+bacteria23259,bacteria23259
+bacteria23260,bacteria23260
+bacteria23263,bacteria23263
+```
+
+or 
+
+```
+GCA_001940655.1,Asgard
+GCA_001786585.1,DPANN
+GCA_001784635.1,DPANN
+GCA_001787285.1,DPANN
+GCA_001786395.1,DPANN
+GCA_001786425.1,DPANN
+GCA_001786415.1,DPANN
+GCA_001791825.1,DPANN
+GCA_001800665.1,Euryarchaeota
+GCA_001800675.1,Euryarchaeota
+GCA_001800715.1,Euryarchaeota
+GCA_001800735.1,Euryarchaeota
+GCA_001800745.1,Euryarchaeota
+GCA_001800755.1,Euryarchaeota
+GCA_001800795.1,Euryarchaeota
+GCA_001800815.1,Euryarchaeota
+GCA_001800825.1,Euryarchaeota
+GCA_001775955.1,TACK
+GCA_001774235.1,TACK
+GCA_001774245.1,TACK
+```
+
+The visualization workflows also have an optional argument that can change how you explore the metabolic summaries within your genomes. This is specified using the `--aggregate` option. If you have a subset of your genomes you are interested in, and want to look at metabolic functions for each genome, then the `--aggregate` option by default is OFF. However, if you have 100s of genomes and can break the genomes into coherent groups such as different phyla, you can turn the `--aggregate` option ON, and the heatmap summary will be the breakdown of markers within a specific group. 
+
+Such as if you have individual genomes: 
+
+<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/metabolic-summaries-indv.png">
+
+Where each cell represents the presence/absence of that marker for that genome. But if you have 100s of genomes and want to understand the breakdown of metabolic markers within those groups, you can turn the `--aggregate` option on, and in your metadata file are the names of groups for which the genomes belong to, which results in: 
+
+<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/metabolic-summaries-aggregated.png">
+
+Where the intensity of shading within a cell is the proportion of genomes within that group that contain that marker. 
+
 ## Wood-Ljungdahl Pathway Characterization
+
+Sometimes you want to create presence/absence summaries and heatmaps of a custom set of markers for a pathway of interest, or a random selection of markers that you quickly want to explore and visualize the distribution for. The `search-custom-markers` workflow takes a list of any set of HMM profiles with corresponding threshold cutoffs, and the list is ordered in any way that you want to be represented, and will output a heatmap visualization and summary statistics for presence/absence of those markers. As an example, a subset of the aquifer genomes were used to search for the bacterial subunits of the Wood-Ljungdahl pathway for carbon fixation. For a set of markers within any directory, list them in the order you want them to appear in the table and heatmap in a text file, such as wlj-markers.txt: 
+
+```
+fdhA.hmm
+fdhB.hmm
+fhs.hmm
+folD.hmm
+metF.hmm
+cdhA.hmm
+cdhB.hmm
+cdhC.hmm
+cdhD.hmm
+cdhE.hmm
+acsE.hmm
+```
+
+Then the command will look like: 
+
+```
+search-custom-markers --input prots/ --output WLJ --markers_dir WLJ_markers/ --markers_list wlj-markers.txt --metadata aquifer-genomes.csv
+```
+
+You can also add the same `--aggregate` options as in the `summarize-metabolism` workflow, so the heatmap summarizes the breakdown of a marker per group:
+
+```
+search-custom-markers --input prots/ --output WLJ --markers_dir WLJ_markers/ --markers_list wlj-markers.txt --metadata aquifer-genomes.csv --aggregate ON
+```
+
+Where the heatmap would look like: 
+
+<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/wlj-summary.png">
+
+## Concluding Remarks
+
+Overall, `metabolisHMM` provides flexible & reproducible workflows for performing common comparative genomics analyses with any set of HMM markers so you can further explore the functional potential of your genomes. 
+
