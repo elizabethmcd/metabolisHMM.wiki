@@ -17,3 +17,4 @@
 - **[Installation](https://github.com/elizabethmcd/metabolisHMM/wiki/Installation)**
 - **[Workflows](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows)**
 - **[Subsurface Aquifer Tutorial](https://github.com/elizabethmcd/metabolisHMM/wiki/Subsurface-Aquifer-Tutorial)**
+- **[Issues](https://github.com/elizabethmcd/metabolisHMM/wiki/Issues%3F)**
