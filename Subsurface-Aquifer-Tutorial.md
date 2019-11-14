@@ -146,17 +146,13 @@ GCA_001774235.1,TACK
 GCA_001774245.1,TACK
 ```
 
-The visualization workflows also have an optional argument that can change how you explore the metabolic summaries within your genomes. This is specified using the `--aggregate` option. If you have a subset of your genomes you are interested in, and want to look at metabolic functions for each genome, then the `--aggregate` option by default is OFF. However, if you have 100s of genomes and can break the genomes into coherent groups such as different phyla, you can turn the `--aggregate` option ON, and the heatmap summary will be the breakdown of markers within a specific group. 
+The visualization workflows also have an optional argument that can change how you explore the metabolic summaries within your genomes. This is specified using the `--aggregate` option. If you have a subset of your genomes you are interested in, and want to look at metabolic functions for each genome, then the `--aggregate` option by default is OFF. 
 
-Such as if you have individual genomes: 
+If you have 100s of genomes and want to understand the breakdown of metabolic markers within those groups, you can turn the `--aggregate` option on, and in your metadata file are the names of groups for which the genomes belong to, which results in: 
 
-<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/metabolic-summaries-indv.png">
+<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/metabolic-summaries-automatic.png">
 
-Where each cell represents the presence/absence of that marker for that genome. But if you have 100s of genomes and want to understand the breakdown of metabolic markers within those groups, you can turn the `--aggregate` option on, and in your metadata file are the names of groups for which the genomes belong to, which results in: 
-
-<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/metabolic-summaries-aggregated.png">
-
-Where the intensity of shading within a cell is the proportion of genomes within that group that contain that marker. 
+Where the intensity of shading within a cell is the proportion of genomes within that group that contain that marker. By default, the output plot doesn't include the legends or names of the cycles at the top as appears in the manuscript. This can be done by outputting each plot individually and cleaning it up, or will be a feature implemented in the future. 
 
 ## Wood-Ljungdahl Pathway Characterization
 
@@ -190,7 +186,8 @@ search-custom-markers --input prots/ --output WLJ --markers_dir WLJ_markers/ --m
 
 Where the heatmap would look like: 
 
-<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/wlj-summary.png">
+<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/custom-edited.png">
+
 
 ## Concluding Remarks
 
