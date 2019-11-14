@@ -1,6 +1,6 @@
-[metabolisHMM](https://github.com/elizabethmcd/metabolisHMM) was built to run on Unix machines (Ubuntu Linux or Mac OS) and runs as a series of command line programs. This tool has several dependencies and packages that must be installed before using the various workflows. 
+[metabolisHMM](https://github.com/elizabethmcd/metabolisHMM) was built to run on Unix machines (Ubuntu Linux or Mac OS) and runs as a series of command line workflows. This tool has several dependencies and packages that must be installed before using the various workflows. 
 
-You can install metabolisHMM using `pip`. Note that the correct way to install pip packages is to preprend with `python3 -m` or using `pip3`, since this package was written in Python 3. 
+metabolisHMM is available on [PyPi](https://pypi.org/project/metabolisHMM/), and you can install the entire package using `pip`. Note that the correct way to install pip packages is to preprend with `python3 -m` or using `pip3`, since this package was written in Python 3. 
 
 ```
 python3 -m pip install metabolisHMM
@@ -12,21 +12,18 @@ If you do not have the correct version of pip3 or don't like installing packages
 git clone https://github.com/elizabethmcd/metabolisHMM
 cd metabolisHMM
 python3 setup.py install # automatically adds python workflows to your python path
-```
+```  
 
-If you use the workflows by just cloning the directory and not adding them to your path as a package, you will need to prepend either `python` or `./` to the beginning of the workflow. Additionally, to make the heatmap figures, you will need to download and have in hand the `make-heatmap.R` script. You can either get that by cloning the directory, or it is also included in the `metabolisHMM_v4.0_exec/` auxiliary files of curated markers. 
-
-To download the curated markers and auxiliary plotting script, download the follwing: 
+To download the curated markers for metabolic summaries and building ribosomal protein trees: 
 ```
-wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v.1.4/metabolisHMM_v1.4.0_ext.tgz
-wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v.1.4/make-heatmap.R
+wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v1.8/markerdb_v1.8.tgz
 ```
 
 The following dependencies will also need to be downloaded and either placed in a single environment or added to your path using conda, or manually installed and adding to your path.
 
 ## Dependencies
 
-- [python (>3.6) (Biopython, pandas)](https://www.anaconda.com/)
+- [python (>3.6) (Biopython, pandas, numpy, seaborn, matplotlib)](https://www.anaconda.com/)
 - [Prodigal](https://github.com/hyattpd/Prodigal)
 - [HMMER](http://hmmer.org/)
 - [Mafft](https://mafft.cbrc.jp/alignment/software/)
@@ -36,13 +33,13 @@ The following dependencies will also need to be downloaded and either placed in 
 
 ## The Conda way 
 
-Depending on your experience, you may really love or really hate the Anaconda python distribution for using python, corresponding packages, and/or external programs. To use metabolisHMM, all external programs, python packages, and base R + packages for visualization purposes can be installed with Anaconda. If you don't have an Anaconda distribution of python on your machine, visit the [Anaconda site](https://www.anaconda.com/) and download the correct distribution for your machine, and follow their online instructions. metabolisHMM specifically requires python 3.6 or above, so be sure to download the latest release of Anaconda3. After you have installed python through Anaconda and this distribution of python is added in your path, run the following:
+Depending on your experience, you may really love or really hate the Anaconda python distribution for using python, corresponding packages, and/or external programs. If you don't have an Anaconda distribution of python on your machine, visit the [Anaconda site](https://www.anaconda.com/) and download the correct distribution for your machine, and follow their online instructions. metabolisHMM specifically requires python 3.6 or above, so be sure to download the latest release of Anaconda3. After you have installed python through Anaconda and this distribution of python is added in your path, run the following:
 
 ```
-conda create -n metabolishmm -c conda-forge -c bioconda -c defaults biopython hmmer=3.2.1 mafft=7.222 fasttree=2.1.10 prodigal=2.6.3 raxml r r-essentials
+conda create -n metabolishmm -c conda-forge -c bioconda -c defaults biopython hmmer=3.2.1 mafft fasttree=2.1.10 prodigal=2.6.3 raxml
 ```
 
-You should then be able to use the `metabolishmm` environment (created with no caps for ease of typing, but admittedly looks funny) with `conda activate metabolishmm` and run the workflows within the metabolisHMM repository. The great thing about installing packages using conda and putting them into an environment is that they will be independent of any other programs or versions on your machine, and are therefore contained to exactly what metabolisHMM needs to run. These conda installation steps should work on a Mac or Ubuntu Unix-based machine.
+You should then be able to use the `metabolishmm` environment (created with no caps for ease of typing, but admittedly looks funny) with `conda activate metabolishmm`. Within this environment, install metabolisHMM from the PyPi distribution with `python3 -m pip install metabolisHMM` and run the workflows within this environment. The great thing about installing packages using conda and putting them into an environment is that they will be independent of any other programs or versions on your machine, and are therefore contained to exactly what metabolisHMM needs to run. These conda installation steps should work on a Mac or Ubuntu Unix-based machine.
 
 ## The Manual way
 
@@ -86,17 +83,10 @@ make -f Makefile.PTHREADS.gcc
 If you choose to use a python distribution outside of Anaconda, you will need to download python packages using [pip](https://pip.pypa.io/en/stable/installing/):
 ```
 pip install biopython
+    # bipython might include the following already
 pip install pandas
+pip install numpy
+pip install seaborn
+pip install matplotlib
 ```
-
-If you do not have R/RStudio installed, you will need to install base R and the tidyverse and reshape2 packages:
-```
-sudo apt-get install build-essential libcurl4-gnutls-dev libxml2-dev libssl-dev
-# within R
-R
-install.packages(c('tidyverse','reshape2', 'gridExtra'))
-q()
-```
-
-To install R/RStudio and the corresponding packages on your own desktop (Mac for example) follow the [R CRAN](https://cran.r-project.org/doc/manuals/r-release/R-admin.html) instructions to get a local distribution of base R, and either within base R or RStudio, run the command `install.packages(c('tidyverse','reshape2')).
 
