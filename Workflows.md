@@ -75,36 +75,33 @@ The usage for `create-genome-phylogeny` is:
 usage: create-genome-phylogeny [-h] [--input INPUT] [--output OUTPUT]
                                [--domain DOMAIN] [--phylogeny PHY]
                                [--threads THREADS] [--loci LOCI]
-                               [--metadata METADATA] [--itol_files ITOL]
-                               [--names NAMES] [--itol_output ITOL_FILE]
+                               [--metadata METADATA] [--names NAMES]
+                               [--itol_file ITOL]
 
 Create ribosomal phylogenies using specific ribosomal markers for archaea
 and/or bacteria
 
 required arguments:
-  --input INPUT         Directory where genomes to be screened are held
-  --output OUTPUT       Directory to store results and intermediate files
-  --domain DOMAIN       archaea, bacteria, all
-  --phylogeny PHY       fastree, raxml
+  --input INPUT        Directory where genomes to be screened are held
+  --output OUTPUT      Directory to store results and intermediate files
+  --domain DOMAIN      archaea, bacteria, all
+  --phylogeny PHY      fastree, raxml
 
 optional arguments:
-  --threads THREADS     Optional: number of threads for calculating a tree
-                        using RAxML. This is not taken into account using
-                        Fastree
-  --loci LOCI           Output genomes with less than x number of loci. By
-                        default prints genomes that have less than 12
-                        ribosomal loci markers.
-  --metadata METADATA   Provided .csv formatted metadata file of filenames and
-                        corresponding taxonomical or group names
+  --threads THREADS    Optional: number of threads for calculating a tree
+                       using RAxML. This is not taken into account using
+                       Fastree
+  --loci LOCI          Output genomes with less than x number of loci. By
+                       default prints genomes that have less than 12 ribosomal
+                       loci markers.
 
 metadata output files for ITOL:
-  --itol_files ITOL     Option for outputting ITOL formatted metadata files.
-                        ON or OFF
-  --names NAMES         Provided .csv formatted metadata file of filenames and
-                        corresponding taxonomical or group names
-  --itol_output ITOL_FILE
-                        Output iTOL formatted metadata file for changing leaf
-                        labels to taxonomical or group names
+  --metadata METADATA  Option for outputting ITOL formatted metadata files. ON
+                       or OFF
+  --names NAMES        Provided .csv formatted metadata file of filenames and
+                       corresponding taxonomical or group names
+  --itol_file ITOL     Output iTOL formatted metadata file for changing leaf
+                       labels to taxonomical or group names
 ```
 
 As with the `single-marker-phylogeny` workflow, you must provide the input and output directories, and which program you want to use to construct the phylogenetic tree (fastree or raxml). The other required argument for this workflow is the domain that your genomes belong to. Specific ribosomal HMM profiles are specific to bacterial genomes, and therefore need to be left out if you have archaeal genomes. If you have either all bacteria or all archaea, enter the domain for which your genomes belong to. If you have both bacteria and archaea for which you want to construct a/multiple ribosomal trees for, you have two options: either select the all option to run the markers that are suited for both bacteria and archaea, or run the entire workflow separately for your bacterial and archaeal genomes.
@@ -190,7 +187,7 @@ bacteria23263,bacteria23263
 
 By default the workflow will automatically name the resulting summary CSV file and heatmap in PDF format. If you want to change the name or location of these files, provide that in the `--summary` and `--heatmap` arguments, respectively, keeping in mind that each, respectively, needs to end in .csv and .pdf. 
 
-The `--aggregate` option is used if you want to summarize groups of genomes by a given common identifier. Say you have lots of genomes all belonging to different phyla as in the example above. If you want to visualize a large heatmap of approximately 100 genomes in different phyla, but want to make cross-phyla comparsions while keeping within phyla calculations, turn `--aggregate ON` to group by a specific identifier. See the Examples part of the Wiki to see how aggregating will change the heatmap. 
+The `--aggregate` option is used if you want to summarize groups of genomes by a given common identifier. Say you have lots of genomes all belonging to different phyla as in the example above. If you want to visualize a large heatmap of approximately 100 genomes in different phyla, but want to make cross-phyla comparisions while keeping within phyla calculations, turn `--aggregate ON` to group by a specific identifier. See the Examples part of the Wiki to see how aggregating will change the heatmap. 
 
 ## Search custom markers
 
