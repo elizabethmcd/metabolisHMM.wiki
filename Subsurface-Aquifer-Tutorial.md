@@ -82,7 +82,11 @@ GCA_001800665.1,Euryarchaeota
 GCA_001800675.1,Euryarchaeota
 ```
 
-The metadat file is a CSV formatted file where the first column are the filenames of your genomes without the .fna or .faa extension, and the second column is the group name you want to appear in your tree. This will create an iTOL configured file for all of your genomes in your set, not just the ones with the single-marker hits, but iTOL will only create the figure for the names of genomes that are included in the tree. 
+The metadata file is a CSV formatted file where the first column are the filenames of your genomes without the .fna or .faa extension, and the second column is the group name you want to appear in your tree. This will create an iTOL configured file for all of your genomes in your set, not just the ones with the single-marker hits, but iTOL will only create the figure for the names of genomes that are included in the tree. 
+
+With some formatting in iTOL and Illustrator, you can create a comparison of the single marker gene phylogeny of folD and the corresponding ribosomal protein phylogeny of the genomes containing folD:
+ 
+<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/folD-ribosomal-phylogeny.png">
 
 ## Ribosomal Phylogeny 
 
@@ -150,9 +154,9 @@ The visualization workflows also have an optional argument that can change how y
 
 If you have 100s of genomes and want to understand the breakdown of metabolic markers within those groups, you can turn the `--aggregate` option on, and in your metadata file are the names of groups for which the genomes belong to, which results in: 
 
-<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/metabolic-summaries-automatic.png">
+Where the intensity of shading within a cell is the proportion of genomes within that group that contain that marker. By default, the output plot doesn't include the legends or names of the cycles at the top as appears in the manuscript. The purpose of this workflow is to get a cursory look at broad summaries of biogeochemical transformations. To get a prettier version of the figure with legends and whatnot, this requires some manual editing of the automatic output from the workflow, and you can get something like this:
 
-Where the intensity of shading within a cell is the proportion of genomes within that group that contain that marker. By default, the output plot doesn't include the legends or names of the cycles at the top as appears in the manuscript. This can be done by outputting each plot individually and cleaning it up, or will be a feature implemented in the future. 
+<img align="center" width="1000" src="https://github.com/elizabethmcd/metabolisHMM/blob/master/data/summary-manual-figure.png"> 
 
 ## Wood-Ljungdahl Pathway Characterization
 
