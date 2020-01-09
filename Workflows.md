@@ -223,10 +223,9 @@ optional arguments:
                         you provide a custom name, it must end in .pdf
 
 kofam database arguments:
-  --kofam KOFAM         Path to KofamKOALA description list with threshold
-                        cutoff scores to use with HMM profiles
-  --ko_list KOLIST      Point to location of the KofamKoala ko_list file if
-                        using the KofamKOALA KEGG HMMs
+  --kofam KOFAM         ON or OFF, if using KofamKOALA HHMM sets
+  --ko_list KOLIST      Point to location of the KofamKoala ko_list file with
+                        threshold cutoff scores if using the KofamKOALA KEGG HMMs
 
 plotting arguments:
   --aggregate AGG       Aggregate metadata names by group = ON, visualize each
