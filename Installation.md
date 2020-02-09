@@ -17,7 +17,7 @@ python3 setup.py install # automatically adds python workflows to your python pa
 To download the curated markers for metabolic summaries and building ribosomal protein trees: 
 ```
 wget https://github.com/elizabethmcd/metabolisHMM/releases/download/v1.9/metabolisHMM_markers_v1.9.tgz
-tar - xzvf metabolisHMM_markers_v1.9.tgz
+tar -xzvf metabolisHMM_markers_v1.9.tgz
 ```
 
 Leave the `curated_markers` directory as is, and make sure to run your analysis where that folder is.
