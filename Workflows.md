@@ -140,11 +140,9 @@ optional arguments:
                        you provide a custom name, it must end in .pdf
   --aggregate AGG      Aggregate metadata names by group = ON, visualize each
                        genome individually = OFF
-  --plotting PLOTTING  Option to turn plotting Rscript on or off depending on
+  --plotting PLOTTING  Option to turn plotting on or off depending on
                        if you want just the raw statistics to perform your own
-                       plotting, or keep the default plotting settings. You
-                       must have the Rscript make-heatmap.R in your path or in
-                       the current working directory. Options= ON,OFF.
+                       plotting, or keep the default plotting settings. Options= ON,OFF.
 
 plotting arguments:
   --ordering ORDER     Turn ON or OFF to control custom ordering of rows in
@@ -231,11 +229,9 @@ kofam database arguments:
 plotting arguments:
   --aggregate AGG       Aggregate metadata names by group = ON, visualize each
                         genome individually = OFF
-  --plotting PLOTTING   Option to turn plotting Rscript on or off depending on
+  --plotting PLOTTING   Option to turn plotting on or off depending on
                         if you want just the raw statistics to perform your
-                        own plotting, or keep the default plotting settings.
-                        You must have the Rscript make-heatmap.R in your path
-                        or in the current working directory. By default option
+                        own plotting, or keep the default plotting settings.By default option
                         is ON. Options= ON,OFF.
   --ordering ORDER      Turn ON or OFF to control custom ordering of rows in
                         heatmap. By default is OFF to list in alphabetical
