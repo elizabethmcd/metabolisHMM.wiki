@@ -5,7 +5,7 @@ There are four main workflows within metabolisHMM:
 3. [summarize-metabolism](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#summarize-metabolism)
 4. [search-custom-markers](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#search-custom-markers)
 
-Each workflow is written as an independent python script, and the two visualization workflows (summarize-metabolism and search-custom-markers) also run the `make-heatmap.R` script to produce heatmap visualizations of marker presence/absence. For each workflow, you can see the usage and optional arguments with for example `single-marker-phylogeny` or `single-marker-phylogeny -h`. Although all the workflows together provide a toolkit for summarizing and visualizing metabolic marker phylogenies and presence/absence heatmaps, they are treated as separate workflows. Therefore, when running a different workflow, you should make a different output directory corresponding to that workflow's specific results. If an output directory already exists, say from a previous workflow run, you will get an error that the directory already exists. 
+Each workflow is written as an independent python script, and for each workflow, you can see the usage and optional arguments with for example `single-marker-phylogeny` or `single-marker-phylogeny -h`. Although all the workflows together provide a toolkit for summarizing and visualizing metabolic marker phylogenies and presence/absence heatmaps, they are treated as separate workflows. Therefore, when running a different workflow, you should make a different output directory corresponding to that workflow's specific results. If an output directory already exists, say from a previous workflow run, you will get an error that the directory already exists. 
 
 Additionally each workflow will reformat the FASTA file headers for each genome so as not to cause downstream problems. Raw genome FASTA files ending in `.fna` will go through gene prediction with Prodigal, or genomes that you have already performed functional annotation for and have files ending in `.faa` can be used as the starting point. In either case, the reformatted FASTA files are in the `genomes/` folder of your output directory that you designated. If you have genome names with dashes or hyphens in them, those need to be changed to underscores or taken out completely. For example you can change all FASTA files in a directory to replace `-` with `_` with `rename 's/-/_/g' *`. This is important for how results are parsed in downstream steps. 
 
@@ -112,9 +112,7 @@ Both phylogeny workflows will provide the HMM outputs, FASTA files of hits for e
 
 ## Summarize metabolism
 
-The other functionality of metabolisHMM is creating heatmap visualizations of curated and custom HMM marker results. Both of these workflows required you to have the `make-heatmap.R` script in your working directory, which you have to download separately from the pip installation of the workflows. Or if you clone the directory from github, you can get the plotting script that way as well. 
-
-The `summarize-metabolism` workflow summarizes the metabolic capabilities of a given set of genomes covering the carbon, nitrogen, sulfur, hydrogen, and oxygen cycles. These are the markers provided in the `metabolic-markers` directory that were mostly curated by [Anantharaman et al. 2016](https://www.nature.com/articles/ncomms13219#ref20). The usage is: 
+The other functionality of metabolisHMM is creating heatmap visualizations of curated and custom HMM marker results. The `summarize-metabolism` workflow summarizes the metabolic capabilities of a given set of genomes covering the carbon, nitrogen, sulfur, hydrogen, and oxygen cycles. These are the markers provided in the `metabolic-markers` directory that were mostly curated by [Anantharaman et al. 2016](https://www.nature.com/articles/ncomms13219#ref20). The usage is: 
 
 ```
 usage: summarize-metabolism [-h] [--input GENOMEDIR] [--output OUTPUT]
