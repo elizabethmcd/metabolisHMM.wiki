@@ -86,6 +86,30 @@ Here is what the output looks like for the first few hits (listed from top to bo
 2507126055_CO_dehydrogenase/acetyl-CoA_synthase_gamma_subunit_(corrinoid_Fe-S_protein)_[Desulfosporosinus_acidophilus_SJ4,_DSM_22704_:_Desaci_Contig243.1]                   -          hgcA                 -             1e-158  519.3   1.4  1.1e-158  519.2   1.4   1.0   1   0   0   1   1   1   1 -
 2507244055_CO_dehydrogenase/acetyl-CoA_synthase_gamma_subunit_(corrinoid_Fe-S_protein)_[Desulfitobacterium_metallireducens_853-15A,_DSM_15288_:_Desme_Contig76.1]
 ```
-Looking at the score column next to the E-value column, this gives us TC scores, which I say as "threshold cutoff" but also stands for "trusted cutoff." This score is what I modify when running iterative HMM searches looking for the conserved domain before I decide on a final TC to report in the methods with the published paper and publicly available HMM. 
+Looking at the score column next to the E-value column, this gives us TC scores, which I say as "threshold cutoff" but also stands for "trusted cutoff." This score is what I modify when running iterative HMM searches looking for the conserved domain before I decide on a final TC to report in the methods with the published paper and publicly available HMM. The `hmmsearch` flag that will look for the TC score to give you final hits is `--cut_tc`. This is the flag that all metabolisHMM workflows require to run. The KofamKOALA KEGG distribution of HMMs and TIGRFAM, and most publicly available, curated sets of HMMS, will come with a TC that was previously tested. Your HMM file with a TC score line added should look like this: 
+
+```
+HMMER3/f [3.1b1 | May 2013]
+NAME  hgcA
+LENG  339
+ALPH  amino
+RF    no
+MM    no
+CONS  yes
+CS    no
+MAP   yes
+DATE  Fri Jun 22 17:18:26 2018
+NSEQ  52
+EFFN  1.107666
+CKSUM 3974772405
+TC    300 300;
+STATS LOCAL MSV      -11.1168  0.70035
+STATS LOCAL VITERBI  -12.0513  0.70035
+STATS LOCAL FORWARD   -5.7950  0.70035
+```
+
+Where the TC is a trusted cutoff threshold range. To get all sequences above a certain score, just repeat the number twice. For the HgcA HMM, I chose a TC of 300 after going through the alignment several times of all hits and manually looking for conserved domains as mentioned above. 
+
+Happy searching!
 
 
