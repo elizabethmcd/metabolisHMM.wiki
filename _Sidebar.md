@@ -7,4 +7,5 @@
     - [summarize-metabolism](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#summarize-metabolism)
     - [search-custom-markers](https://github.com/elizabethmcd/metabolisHMM/wiki/Workflows#search-custom-markers)
 - **[Subsurface Aquifer Tutorial](https://github.com/elizabethmcd/metabolisHMM/wiki/Subsurface-Aquifer-Tutorial)**
+- **[Making your own HMM marker](https://github.com/elizabethmcd/metabolisHMM/wiki/Making-your-own-HMM-marker)**
 - **[Issues?](https://github.com/elizabethmcd/metabolisHMM/wiki/Issues%3F)**
