@@ -1,4 +1,4 @@
-# Making your own HMM Marker
+## Why make your own marker?
 
 While you can use HMM markers from curated databases such as the KofamKOALA KEGG distribution, TIGRFAM, etc., sometimes you may want to make your own HMM for a specific marker. This may be for a couple reasons: 
 
