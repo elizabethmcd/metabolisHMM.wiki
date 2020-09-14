@@ -11,6 +11,8 @@ Additionally each workflow will reformat the FASTA file headers for each genome 
 
 If you have a lot of genomes or markers to run through, or choose the option to construct the tree with RAxML, you can always run the workflow in the background for example with `nohup single-marker-phylogeny <all your options> &` so that the workflow will keep running even if your connection to the remote server is closed or your desktop falls asleep. 
 
+**Importantly** if you are using your own custom-made HMM markers in the single-marker-phylogeny or search-custom-markers workflows, you need to include a TC (threshold/trusted cutoff) score in the HMM file. For more information on making your own HMMs and including a TC score, see [this page of the Wiki](https://github.com/elizabethmcd/metabolisHMM/wiki/Making-your-own-HMM-marker).
+
 ## Single marker phylogeny
 
 Say you have a marker of interest, such as one of the steps in the nitrogen fixation pathway, and you want to understand the distribution and phylogeny of that marker in your set of genomes. To get a list of your genomes that have the specific marker and a resulting phylogeny of that marker for your genomes, run `single-marker-phylogeny`. 
